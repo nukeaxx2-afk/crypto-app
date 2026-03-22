@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NAX Crypto Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0f1a;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      background: linear-gradient(90deg, #00ffcc, #00aaff);
+      padding: 20px;
+      margin: 0;
+      color: black;
+    }
+
+    .search {
+      margin: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #00ffcc;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #111827;
+      margin: 20px auto;
+      padding: 20px;
+      width: 320px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #00ffcc22;
+    }
+
+    .price {
+      font-size: 28px;
+      margin: 10px;
+    }
+
+    .up {
+      color: #00ff88;
+    }
+
+    .down {
+      color: #ff4d4d;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚀 NAX Crypto Pro</h1>
+
+<div class="search">
+  <input id="coinInput" placeholder="bitcoin, ethereum...">
+  <button onclick="searchCoin()">Search</button>
+</div>
+
+<div id="app">Search a crypto 👆</div>
+
+<script>
+async function searchCoin() {
+  const coin = document.getElementById("coinInput").value.toLowerCase();
+
+  const url = `https://api.coingecko.com/api/v3/simple/price?ids=${coin}&vs_currencies=usd&include_24hr_change=true`;
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  if (!data[coin]) {
+    document.getElementById("app").innerHTML = "❌ Coin not found";
+    return;
+  }
+
+  const price = data[coin].usd;
+  const change = data[coin].usd_24h_change;
+
+  const changeClass = change >= 0 ? "up" : "down";
+
+  document.getElementById("app").innerHTML = `
+    <div class="card">
+      <h2>${coin.toUpperCase()}</h2>
+      <div class="price">$${price}</div>
+      <div class="${changeClass}">
+        ${change.toFixed(2)}% (24h)
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
